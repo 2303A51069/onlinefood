@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foodie — Login</title>
+  <style>
+    :root{
+      --accent:#ff6b35;
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,#071029 0%, #0f1724 100%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+
+    .container{
+      width:100%;max-width:980px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;
+    }
+
+    .hero{
+      padding:36px;border-radius:var(--radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 8px 30px rgba(2,6,23,0.6);
+      display:flex;flex-direction:column;gap:18px;
+    }
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff8f66);display:inline-grid;place-items:center;font-weight:700}
+    h1{margin:0;font-size:28px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:8px}
+    .feat{background:var(--glass);padding:10px;border-radius:10px;font-size:14px;color:var(--muted)}
+
+    /* login card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:18px;box-shadow:0 10px 40px rgba(2,6,23,0.6);}
+    .card h2{margin:0 0 8px 0}
+    form{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text], input[type=password]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;outline:none}
+    input::placeholder{color:rgba(255,255,255,0.25)}
+    .submit{margin-top:6px;padding:12px 14px;border-radius:10px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer}
+    .submit:hover{filter:brightness(0.98)}
+    .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+
+    .small{font-size:13px;color:var(--muted)}
+    .center{display:flex;align-items:center;gap:10px}
+
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;}
+      .hero{order:2}
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="logo">
+        <div class="mark">F</div>
+        <div>
+          <div style="font-weight:700">Foodie</div>
+          <div class="small">Fast. Fresh. Delivered.</div>
+        </div>
+      </div>
+
+      <h1 id="hero-title">Hungry? Let's get you fed.</h1>
+      <p class="lead">Sign in to browse menus, track your delivery and reorder your favourites in a tap.</p>
+
+      <div class="features" aria-hidden="true">
+        <div class="feat">🍔 Curated restaurant picks</div>
+        <div class="feat">⚡ Live order tracking</div>
+        <div class="feat">💳 Secure payments</div>
+        <div class="feat">⭐ Quick reorders</div>
+      </div>
+
+      <p class="small">New here? Create an account after you log in, or continue as guest from the menu.</p>
+    </section>
+
+    <aside class="card" aria-labelledby="login-heading">
+      <h2 id="login-heading">User Login</h2>
+      <p class="small">Enter your account details below.</p>
+
+      <form action="#" method="post" autocomplete="on">
+        <div>
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" placeholder="your username or email" required />
+        </div>
+
+        <div>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="••••••••" required />
+        </div>
+
+        <div class="meta">
+          <label class="center"><input type="checkbox" name="remember" aria-label="Remember me" /> <span>Remember me</span></label>
+          <a href="#" class="small">Forgot?</a>
+        </div>
+
+        <button type="submit" class="submit">Sign In</button>
+      </form>
+
+      <p class="small" style="margin-top:12px">By signing in you agree to our <a href="#">Terms</a> and <a href="#">Privacy</a>.</p>
+    </aside>
+  </main>
+</body>
+</html>
